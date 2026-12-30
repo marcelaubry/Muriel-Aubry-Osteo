@@ -1329,7 +1329,7 @@ p {
   font-size: 0.86em;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
   body.menu-open {
     overflow: hidden;
   }

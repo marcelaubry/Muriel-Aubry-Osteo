@@ -75,7 +75,7 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
     panel.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
-    const desktopQuery = window.matchMedia('(min-width: 981px)');
+    const desktopQuery = window.matchMedia('(min-width: 1101px)');
     desktopQuery.addEventListener('change', (event: MediaQueryListEvent) => {
       if (event.matches) closeMenu();
     });
