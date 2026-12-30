@@ -23,7 +23,6 @@ export const contactContent: Record<Locale, {
   whatsAppLabel: string;
   textLabel: string;
   emailActionLabel: string;
-  methodsNote: string;
   hoursTitle: string;
   hoursLines: string[];
   transitTitle: string;
@@ -73,7 +72,6 @@ export const contactContent: Record<Locale, {
     whatsAppLabel: 'WhatsApp',
     textLabel: 'Message texte',
     emailActionLabel: 'Courriel',
-    methodsNote: 'Aucun formulaire à remplir : écrivez directement vos disponibilités par WhatsApp, message texte ou courriel.',
     hoursTitle: 'Horaire des consultations',
     hoursLines: [
       'Lundi, mardi, jeudi, vendredi : 9 h à 18 h sur rendez-vous'
@@ -125,7 +123,6 @@ export const contactContent: Record<Locale, {
     whatsAppLabel: 'WhatsApp',
     textLabel: 'Text message',
     emailActionLabel: 'Email',
-    methodsNote: 'No form to fill out: send your availability directly by WhatsApp, text message or email.',
     hoursTitle: 'Office hours',
     hoursLines: [
       'Monday, Tuesday, Thursday, Friday: 9:00 a.m. to 6:00 p.m. by appointment'
