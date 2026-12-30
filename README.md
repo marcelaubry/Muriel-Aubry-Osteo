@@ -38,6 +38,10 @@ Legacy blog URLs redirect away because the blog was removed. Legacy password-req
 
 Appointments are arranged directly by WhatsApp, text message or email; there are no input forms.
 
+## GitHub Pages
+
+The `Deploy GitHub Pages` workflow builds the site with the repository's project-path base and publishes `dist/` to the `gh-pages` branch after pushes to `main`. In the repository's Pages settings, use “Deploy from a branch” with `gh-pages` and `/ (root)`.
+
 ## Required imagery
 
 - `public/assets/images/muriel-aubry-profile.jpg` is the original therapist portrait.
