@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import { homeContent } from '../../data/home';
+import { routes, ui, type Locale } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = homeContent[locale];
+const t = ui[locale];
+---
+
+<BaseLayout locale={locale} page="home" title={c.metaTitle} description={c.metaDescription}>
+  <section class="hero">
+    <div class="container hero-inner hero-grid">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">{c.heroKicker}</p>
+          <h1>{c.heroTitle}</h1>
+        </div>
+        <p class="lead">{c.heroSubtitle}</p>
+        <div class="button-row">
+          <a class="button button-secondary" href={routes[locale].contact}>{c.primaryCta}</a>
+          <a class="button button-outline" href="#about-osteopathy">{c.secondaryCta}</a>
+        </div>
+        <div class="hero-note">{c.closingTitle}</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <div class="hero-card hero-card-main">
+          <img src="/assets/images/hero-runner.webp" alt="" width="1400" height="933" />
+        </div>
+        <div class="hero-card hero-card-small">
+          <img src="/assets/images/anatomy-running.webp" alt="" width="900" height="900" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <div class="card card-padded hours-card">
+        <p class="eyebrow">{c.hoursTitle}</p>
+        <h2>{c.bookingTitle}</h2>
+        <ul class="info-list" style="margin-top: 1.2rem;">
+          {c.bookingHours.map((item) => <li>{item}</li>)}
+        </ul>
+        <div style="height: 1px; margin: 1.4rem 0; background: rgba(255,255,255,0.18);"></div>
+        <h3>{c.emergencyTitle}</h3>
+        <ul class="info-list" style="margin-top: 1rem;">
+          {c.emergencyHours.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="button-row" style="margin-top: 1.6rem;">
+          <a class="button button-secondary" href={routes[locale].contact}>{t.appointment}</a>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="section-heading" style="margin-bottom: 0;">
+          <p class="eyebrow">{c.docsTitle}</p>
+          <h2>{locale === 'fr' ? 'Avant votre visite' : 'Before your visit'}</h2>
+          <p class="lead">{c.docsIntro}</p>
+        </div>
+        {c.documents.map((doc) => (
+          <article class="card card-padded document-card card-hover">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M10 13h5M10 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div class="stack" style="gap: 0.55rem;">
+              <h3>{doc.title}</h3>
+              <p class="muted" style="margin: 0;">{doc.description}</p>
+              {doc.locked && <span class="lock-pill">{locale === 'fr' ? 'Mot de passe requis' : 'Password required'}</span>}
+              <div class="button-row" style="margin-top: 0.3rem;">
+                <a class="button-text" href={doc.href} target="_blank" rel="noreferrer">{doc.linkText}</a>
+                {doc.locked && <a class="button-text" href={routes[locale].password}>{c.passwordHelp}</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="about-osteopathy">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="eyebrow" style="justify-content: center;">{c.aboutKicker}</p>
+        <h2>{c.conditionsTitle}</h2>
+      </div>
+      <div class="grid-4">
+        {c.conditions.map((condition, index) => (
+          <article class="card card-padded condition-card card-hover">
+            <span class="step-number">{index + 1}</span>
+            <h3>{condition.title}</h3>
+            <ul class="info-list">
+              {condition.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="split" style="margin-top: clamp(3rem, 6vw, 5rem); align-items: start;">
+        <div class="stack-lg">
+          <div class="section-heading" style="margin-bottom: 0;">
+            <p class="eyebrow">{c.aboutKicker}</p>
+            <h2>{c.aboutTitle}</h2>
+          </div>
+          {c.paragraphs.map((paragraph) => <p class="lead" style="font-size: 1.04rem;">{paragraph}</p>)}
+        </div>
+        <div class="media-collage">
+          <div class="media-frame tall contain"><img src="/assets/images/anatomy-skeleton.webp" alt={locale === 'fr' ? "Anatomie — système viscéral" : "Anatomy — visceral system"} width="800" height="1067" loading="lazy" /></div>
+          <div class="media-frame contain"><img src="/assets/images/anatomy-vitruvian.webp" alt={locale === 'fr' ? "Illustration anatomique de la circulation" : "Anatomical illustration of circulation"} width="800" height="800" loading="lazy" /></div>
+          <div class="media-frame contain"><img src="/assets/images/anatomy-neck.webp" alt={locale === 'fr' ? "Illustration anatomique du cou" : "Anatomical illustration of the neck"} width="800" height="1067" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split-reverse">
+      <div class="media-frame wide">
+        <img src="/assets/images/anatomy-lineup.webp" alt={locale === 'fr' ? "Illustrations anatomiques des systèmes du corps" : "Anatomical illustrations of the body systems"} width="1400" height="533" loading="lazy" />
+      </div>
+      <div class="stack-lg">
+        <div class="section-heading" style="margin-bottom: 0;">
+          <p class="eyebrow">{c.galleryTitle}</p>
+          <h2>{c.durationTitle}</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card card-padded">
+            <h3>{c.durationTitle}</h3>
+            <ul class="info-list" style="margin-top: 1rem;">
+              {c.durationItems.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="muted small" style="margin-top: 1rem;">{c.durationNote}</p>
+          </article>
+          <article class="card card-padded">
+            <h3>{c.feesTitle}</h3>
+            <div class="stack" style="margin-top: 1rem;">
+              {c.feesParagraphs.map((paragraph) => <p class="muted" style="margin: 0;">{paragraph}</p>)}
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} title={c.closingTitle} text={c.closingText} />
+</BaseLayout>

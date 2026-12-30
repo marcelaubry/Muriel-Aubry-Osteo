@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { privacyContent } from '../../data/privacy';
+import { contact, type Locale } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = privacyContent[locale];
+---
+
+<BaseLayout locale={locale} page="privacy" title={c.metaTitle} description={c.metaDescription}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{c.heroKicker}</p>
+      <h1>{c.heroTitle}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container privacy-layout">
+      <aside class="privacy-aside">
+        <div class="card card-padded stack">
+          <h2 style="font-size: 1.4rem;">{locale === 'fr' ? 'Protection des renseignements personnels' : 'Protection of personal information'}</h2>
+          <p class="muted small">{c.updatedLabel}: {c.updatedDate}</p>
+          {c.translationNote && <div class="notice small">{c.translationNote}</div>}
+          <div>
+            <h3 style="font-size: 1rem;">{c.responsibleTitle}</h3>
+            <p class="muted" style="margin: 0.5rem 0 0;">Muriel Aubry<br /><a href={contact.emailHref}>{contact.email}</a><br />2704 chemin de la Côte-Sainte-Catherine<br />Montréal, QC H3T 1B7</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack-lg">
+        <div class="card card-padded">
+          {c.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="card card-padded">
+          {c.sections.map((section) => (
+            <section class="privacy-section">
+              <h2 style="font-size: clamp(1.35rem, 2vw, 1.8rem);">{section.heading}</h2>
+              {section.paragraphs?.map((paragraph) => <p class="muted" style="margin-top: 0.8rem;">{paragraph}</p>)}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
