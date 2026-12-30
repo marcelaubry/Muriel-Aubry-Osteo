@@ -68,15 +68,20 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
   const toggle = document.querySelector('[data-menu-toggle]');
   const panel = document.querySelector('[data-mobile-panel]');
   if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    const closeMenu = () => {
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
     toggle.addEventListener('click', () => {
       const open = document.body.classList.toggle('menu-open');
       toggle.setAttribute('aria-expanded', String(open));
     });
     panel.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        document.body.classList.remove('menu-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
+    });
+    const desktopQuery = window.matchMedia('(min-width: 981px)');
+    desktopQuery.addEventListener('change', (event: MediaQueryListEvent) => {
+      if (event.matches) closeMenu();
     });
   }
 </script>
