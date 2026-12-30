@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import { therapistContent } from '../../data/therapist';
+import { asset, contact, type Locale } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = therapistContent[locale];
+const previewCourses = c.courses.slice(0, 3);
+const additionalCourses = c.courses.slice(3);
+---
+
+<BaseLayout locale={locale} page="therapist" title={c.metaTitle} description={c.metaDescription}>
+  <section class="page-hero therapist-hero">
+    <div class="container">
+      <p class="eyebrow">{c.heroKicker}</p>
+      <h1>{c.heroTitle}</h1>
+      <p class="lead">{c.heroIntro}</p>
+      <ul class="hero-credentials" aria-label={locale === 'fr' ? 'Principaux diplômes' : 'Main diplomas'}>
+        {c.heroCredentials.map((credential) => <li>{credential}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="section-heading" style="margin-bottom: 0;">
+          <p class="eyebrow">{c.biographyTitle}</p>
+          <h2>{locale === 'fr' ? 'Science, mouvement et accompagnement' : 'Science, movement and care'}</h2>
+        </div>
+        {c.biography.map((paragraph) => <p class="lead" style="font-size: 1.04rem;">{paragraph}</p>)}
+      </div>
+      <aside class="stack-lg">
+        <div class="profile-card">
+          <img src={asset('/assets/images/muriel-aubry-profile.jpg')} alt={c.portraitAlt} width="205" height="273" />
+          <div class="profile-caption">
+            <h3>Muriel Aubry</h3>
+            <p class="muted" style="margin: 0;">D.O., Ph.D</p>
+          </div>
+        </div>
+        <div class="media-frame wide">
+          <img src={asset('/assets/images/science-dna.webp')} alt={locale === 'fr' ? 'Visualisation scientifique de l’ADN' : 'Scientific visualization of DNA'} width="1200" height="900" loading="lazy" />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{locale === 'fr' ? 'Diplômes' : 'Diplomas'}</p>
+        <h2>{c.diplomaTitle}</h2>
+      </div>
+      <div class="timeline">
+        {c.diplomas.map((diploma) => (
+          <article class="timeline-item card-hover">
+            <div class="timeline-period">{diploma.period}</div>
+            <div>
+              <h3>{diploma.title}</h3>
+              <p class="muted" style="margin: 0.55rem 0 0;">{diploma.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{c.continuingTitle}</p>
+        <h2>{locale === 'fr' ? 'Une formation continue approfondie' : 'In-depth continuing education'}</h2>
+        <p class="lead">{c.continuingIntro}</p>
+      </div>
+      <div class="course-panel">
+        <div class="course-list course-preview" aria-label={locale === 'fr' ? 'Trois formations les plus récentes' : 'Three most recent courses'}>
+          {previewCourses.map((course) => (
+            <article class="course-item">
+              <div class="course-date">{course.date}</div>
+              <p style="margin: 0;">{course.text}</p>
+            </article>
+          ))}
+        </div>
+        <details class="course-details">
+          <summary>
+            <span class="course-more-label">{locale === 'fr' ? `Voir les ${additionalCourses.length} autres formations` : `View the ${additionalCourses.length} other courses`}</span>
+            <span class="course-less-label">{locale === 'fr' ? 'Réduire la liste des formations' : 'Collapse the course list'}</span>
+          </summary>
+          <div class="course-list course-list-expanded">
+            {additionalCourses.map((course) => (
+              <article class="course-item">
+                <div class="course-date">{course.date}</div>
+                <p style="margin: 0;">{course.text}</p>
+              </article>
+            ))}
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card card-padded split" style="align-items: center;">
+        <div>
+          <p class="eyebrow">{c.profilesTitle}</p>
+          <h2>{locale === 'fr' ? 'Recherche scientifique' : 'Scientific research'}</h2>
+          <p class="lead">{c.profilesIntro}</p>
+        </div>
+        <div class="button-row" style="justify-content: flex-end;">
+          <a class="button button-outline external-link" href={contact.linkedin} target="_blank" rel="noreferrer">{c.linkedinLabel}</a>
+          <a class="button button-outline external-link" href={contact.researchGate} target="_blank" rel="noreferrer">{c.researchGateLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    locale={locale}
+    title={locale === 'fr' ? 'Une approche personnalisée et intégrée' : 'A personalized and integrated approach'}
+    text={locale === 'fr' ? 'Prenez rendez-vous pour discuter de votre problématique et de vos disponibilités.' : 'Book an appointment to discuss your concern and your availability.'}
+  />
+</BaseLayout>

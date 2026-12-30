@@ -1,0 +1,26 @@
+---
+import { routes, ui, type Locale } from '../data/routes';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  text: string;
+}
+
+const { locale, title, text } = Astro.props;
+const t = ui[locale];
+---
+
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band">
+      <div class="cta-band-content">
+        <div class="cta-band-copy">
+          <h2>{title}</h2>
+          <p class="lead" style="margin: 0.8rem 0 0;">{text}</p>
+        </div>
+        <a class="button button-secondary" href={routes[locale].contact}>{t.appointment}</a>
+      </div>
+    </div>
+  </div>
+</section>

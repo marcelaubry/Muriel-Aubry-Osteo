@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import { faqContent } from '../../data/faq';
+import { asset, type Locale } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = faqContent[locale];
+---
+
+<BaseLayout locale={locale} page="questions" title={c.metaTitle} description={c.metaDescription}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{c.heroKicker}</p>
+      <h1>{c.heroTitle}</h1>
+      <p class="lead">{c.heroIntro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{c.sessionTitle}</p>
+        <h2>{locale === 'fr' ? 'Une séance structurée et expliquée' : 'A structured, explained session'}</h2>
+        <p class="lead">{c.sessionIntro}</p>
+      </div>
+      <div class="grid-3">
+        {c.steps.map((step, index) => (
+          <article class="card card-padded faq-card card-hover">
+            <span class="step-number">{index + 1}</span>
+            <h3>{step.title}</h3>
+            <ul class="info-list">
+              {step.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container split">
+      <div class="media-collage">
+        <div class="media-frame tall contain"><img src={asset('/assets/images/anatomy-spine.webp')} alt={locale === 'fr' ? 'Illustration de la colonne vertébrale' : 'Illustration of the spine'} width="800" height="1203" loading="lazy" /></div>
+        <div class="media-frame contain"><img src={asset('/assets/images/anatomy-points.webp')} alt={locale === 'fr' ? 'Illustration des points articulaires' : 'Illustration of joint points'} width="800" height="1203" loading="lazy" /></div>
+        <div class="media-frame contain"><img src={asset('/assets/images/anatomy-digestive.webp')} alt={locale === 'fr' ? 'Illustration du système digestif' : 'Illustration of the digestive system'} width="800" height="1067" loading="lazy" /></div>
+      </div>
+      <div class="stack-lg">
+        <article class="card card-padded">
+          <p class="eyebrow">{c.postTitle}</p>
+          <h2>{locale === 'fr' ? 'Les 24 à 72 heures suivantes' : 'The next 24 to 72 hours'}</h2>
+          <div class="stack" style="margin-top: 1rem;">
+            {c.postParagraphs.map((paragraph) => <p class="muted" style="margin: 0;">{paragraph}</p>)}
+          </div>
+        </article>
+        <article class="card card-padded">
+          <h3>{c.dressTitle}</h3>
+          <p class="muted" style="margin: 0.7rem 0 0;">{c.dressText}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split-reverse">
+      <div class="media-frame wide">
+        <img src={asset('/assets/images/anatomy-lineup.webp')} alt={locale === 'fr' ? 'Illustrations anatomiques du corps humain' : 'Anatomical illustrations of the human body'} width="1400" height="533" loading="lazy" />
+      </div>
+      <div class="stack-lg">
+        <div class="section-heading" style="margin-bottom: 0;">
+          <p class="eyebrow">{c.countTitle}</p>
+          <h2>{locale === 'fr' ? 'Un rythme adapté à votre progression' : 'A pace adapted to your progress'}</h2>
+        </div>
+        {c.countParagraphs.map((paragraph) => <p class="lead" style="font-size: 1.04rem;">{paragraph}</p>)}
+        <div class="notice">{c.prevention}</div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    locale={locale}
+    title={locale === 'fr' ? 'Une question avant votre rendez-vous?' : 'A question before your appointment?'}
+    text={locale === 'fr' ? 'Contactez la clinique par WhatsApp, message texte ou courriel.' : 'Contact the clinic by WhatsApp, text message or email.'}
+  />
+</BaseLayout>

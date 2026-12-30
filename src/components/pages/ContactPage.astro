@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contactContent } from '../../data/contact';
+import { asset, contact, type Locale } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = contactContent[locale];
+---
+
+<BaseLayout locale={locale} page="contact" title={c.metaTitle} description={c.metaDescription}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{c.heroKicker}</p>
+      <h1>{c.heroTitle}</h1>
+      <p class="lead">{c.heroIntro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="card card-padded">
+        <p class="eyebrow">{c.coordinatesTitle}</p>
+        <h2>{locale === 'fr' ? 'La clinique' : 'The clinic'}</h2>
+        <div class="contact-list" style="margin-top: 1.5rem;">
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>{c.emailLabel}</strong><a href={contact.emailHref}>{contact.email}</a></div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.1A8 8 0 1 1 20 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div>
+              <strong>{c.phoneLabel}</strong>
+              <div class="contact-inline-actions">
+                <a href={contact.whatsAppHref} target="_blank" rel="noreferrer">{c.whatsAppLabel}</a>
+                <a href={contact.smsHref}>{c.textLabel}</a>
+                <span>{contact.phoneDisplay}</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>{c.addressLabel}</strong>{c.addressLines.map((line) => <span style="display: block;">{line}</span>)}</div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 4h12v13H6z" stroke="currentColor" stroke-width="1.8"/><path d="M8 17l-2 3M16 17l2 3M8 8h8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>{c.metroLabel}</strong>{c.metroValue}</div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v11H5z" stroke="currentColor" stroke-width="1.8"/><path d="M7 16l-2 4M17 16l2 4M8 9h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>{c.busLabel}</strong>{c.busLines.map((line) => <span style="display: block;">{line}</span>)}</div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <div><strong>{c.websiteLabel}</strong><a href="https://www.murielaubryosteo.info">www.murielaubryosteo.info</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="media-frame contain">
+          <img src={asset('/assets/images/contact-room.webp')} alt={c.roomAlt} width="1200" height="1600" />
+        </div>
+        <div class="member-logo-card">
+          <img src={asset('/assets/images/member-logo-horizontal.webp')} alt={c.memberAlt} width="900" height="180" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{c.mapTitle}</p>
+        <h2>{locale === 'fr' ? '2704, Chemin Côte-Ste-Catherine' : '2704 Côte-Sainte-Catherine Road'}</h2>
+      </div>
+      <div class="map-frame">
+        <iframe title={c.mapTitle} src={contact.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container split split-reverse" style="align-items: start;">
+      <aside class="card card-padded hours-card">
+        <p class="eyebrow">{c.hoursTitle}</p>
+        <h2>{locale === 'fr' ? 'Sur rendez-vous' : 'By appointment'}</h2>
+        <ul class="info-list" style="margin-top: 1.2rem;">
+          {c.hoursLines.map((line) => <li>{line}</li>)}
+        </ul>
+      </aside>
+      <div>
+        <div class="section-heading">
+          <p class="eyebrow">{c.appointmentTitle}</p>
+          <h2>{locale === 'fr' ? 'Indiquez vos disponibilités' : 'Share your availability'}</h2>
+          <p class="lead">{c.appointmentText}</p>
+        </div>
+        <div class="contact-methods">
+          <a class="contact-method-card card-hover" href={contact.whatsAppHref} target="_blank" rel="noreferrer">
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.1A8 8 0 1 1 20 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 9.2c.8 2.5 3.2 4.9 5.7 5.7l1-1.5 2.2 1.1c-.5 1.4-1.7 2.2-3.1 1.9-3.9-.8-7-3.9-7.8-7.8-.3-1.4.5-2.6 1.9-3.1l1.1 2.2-1 1.5z" fill="currentColor"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.whatsAppLabel}</strong><span>{contact.phoneDisplay}</span></span>
+          </a>
+          <a class="contact-method-card card-hover" href={contact.smsHref}>
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.textLabel}</strong><span>{contact.phoneDisplay}</span></span>
+          </a>
+          <a class="contact-method-card card-hover" href={contact.emailHref}>
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.emailActionLabel}</strong><span>{contact.email}</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{c.transitTitle}</p>
+        <h2>{locale === 'fr' ? 'S’y rendre en autobus' : 'Getting there by bus'}</h2>
+      </div>
+      <div class="transit-grid">
+        <article class="card card-padded card-hover">
+          <h3>{c.realtimeTitle}</h3>
+          <p class="muted">{c.realtimeText}</p>
+        </article>
+        <article class="card card-padded card-hover">
+          <h3>{c.stopsTitle}</h3>
+          <p class="muted">{c.stopIntro}</p>
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div>
+              <a class="external-link" href={locale === 'fr' ? 'http://www.stm.info/fr/infos/reseaux/bus/reseau-local/ligne-129-nord/51221' : 'http://www.stm.info/en/info/networks/bus/local/line-129-north/51221'} target="_blank" rel="noreferrer">{c.north}</a>
+              <span class="stop-code">{c.northCode}</span>
+            </div>
+            <div>
+              <a class="external-link" href={locale === 'fr' ? 'http://www.stm.info/fr/infos/reseaux/bus/reseau-local/ligne-129-sud/51222' : 'http://www.stm.info/en/info/networks/bus/local/line-129-south/51222'} target="_blank" rel="noreferrer">{c.south}</a>
+              <span class="stop-code">{c.southCode}</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-padded card-hover">
+          <h3>{c.lineLinksTitle}</h3>
+          <div class="stack">
+            <a class="external-link" href={locale === 'fr' ? 'http://www.stm.info/fr/infos/reseaux/bus/reseau-local/ligne-129-nord' : 'http://www.stm.info/en/info/networks/bus/local/line-129-north'} target="_blank" rel="noreferrer">{c.northLink}</a>
+            <a class="external-link" href={locale === 'fr' ? 'http://www.stm.info/fr/infos/reseaux/bus/reseau-local/ligne-129-sud' : 'http://www.stm.info/en/info/networks/bus/local/line-129-south'} target="_blank" rel="noreferrer">{c.southLink}</a>
+          </div>
+        </article>
+        <article class="card card-padded card-hover">
+          <h3>{c.phoneScheduleTitle}</h3>
+          <p class="muted">{c.phoneScheduleText}</p>
+          <a class="button-text external-link" href="https://www.stm.info/fr" target="_blank" rel="noreferrer">{c.stmLinkText}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

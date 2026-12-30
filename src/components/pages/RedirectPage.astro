@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../../data/routes';
+import { routes, ui } from '../../data/routes';
+
+interface Props {
+  locale: Locale;
+  targetPath?: string;
+  targetLabel?: string;
+}
+
+const { locale, targetPath, targetLabel } = Astro.props;
+const target = targetPath ?? routes[locale].home;
+const t = ui[locale];
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>{t.siteName}</title>
+  </head>
+  <body>
+    <p><a href={target}>{targetLabel ?? t.backHome}</a></p>
+  </body>
+</html>
