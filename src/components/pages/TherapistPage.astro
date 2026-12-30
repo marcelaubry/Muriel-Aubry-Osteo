@@ -10,6 +10,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = therapistContent[locale];
+const previewCourses = c.courses.slice(0, 3);
+const additionalCourses = c.courses.slice(3);
 ---
 
 <BaseLayout locale={locale} page="therapist" title={c.metaTitle} description={c.metaDescription}>
@@ -75,17 +77,30 @@ const c = therapistContent[locale];
         <h2>{locale === 'fr' ? 'Une formation continue approfondie' : 'In-depth continuing education'}</h2>
         <p class="lead">{c.continuingIntro}</p>
       </div>
-      <details class="course-details">
-        <summary>{locale === 'fr' ? `Voir les ${c.courses.length} formations` : `View all ${c.courses.length} courses`}</summary>
-        <div class="course-list">
-          {c.courses.map((course) => (
+      <div class="course-panel">
+        <div class="course-list course-preview" aria-label={locale === 'fr' ? 'Trois formations les plus récentes' : 'Three most recent courses'}>
+          {previewCourses.map((course) => (
             <article class="course-item">
               <div class="course-date">{course.date}</div>
               <p style="margin: 0;">{course.text}</p>
             </article>
           ))}
         </div>
-      </details>
+        <details class="course-details">
+          <summary>
+            <span class="course-more-label">{locale === 'fr' ? `Voir les ${additionalCourses.length} autres formations` : `View the ${additionalCourses.length} other courses`}</span>
+            <span class="course-less-label">{locale === 'fr' ? 'Réduire la liste des formations' : 'Collapse the course list'}</span>
+          </summary>
+          <div class="course-list course-list-expanded">
+            {additionalCourses.map((course) => (
+              <article class="course-item">
+                <div class="course-date">{course.date}</div>
+                <p style="margin: 0;">{course.text}</p>
+              </article>
+            ))}
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
