@@ -25,7 +25,7 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
       </div>
       <p>{t.credentials}</p>
       <div class="footer-contact">
-        <a href={contact.whatsAppHref} target="_blank" rel="noreferrer">WhatsApp · {contact.phoneDisplay}</a>
+        <a href={contact.whatsAppHref} target="_blank" rel="noreferrer">{contact.phoneDisplay}</a>
         <a href={contact.emailHref}>{contact.email}</a>
         <span>{contact.addressLines.join(' · ')}</span>
       </div>
@@ -44,9 +44,6 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
       <div class="footer-member">
         <img src="/assets/images/member-logo-horizontal.webp" alt={t.memberAlt} width="900" height="180" loading="lazy" />
       </div>
-      <p class="small" style="margin-top: 1rem;">
-        <a class="external-link" href={contact.facebook} target="_blank" rel="noreferrer">www.facebook.com/muriel.aubry.osteo</a>
-      </p>
     </div>
   </div>
   <div class="container footer-bottom">

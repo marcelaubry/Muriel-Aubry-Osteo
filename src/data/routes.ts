@@ -30,7 +30,6 @@ export const contact = {
     '2704, Chemin Côte-Ste-Catherine',
     'Montréal, QC H3T 1B7'
   ],
-  facebook: 'https://www.facebook.com/muriel.aubry.osteo',
   linkedin: 'https://ca.linkedin.com/in/murielaubry',
   researchGate: 'https://www.researchgate.net/profile/Muriel_Aubry/research',
   mapEmbed: 'https://www.google.com/maps?q=2704%20Chemin%20C%C3%B4te-Sainte-Catherine%2C%20Montr%C3%A9al%2C%20QC%20H3T%201B7&output=embed'

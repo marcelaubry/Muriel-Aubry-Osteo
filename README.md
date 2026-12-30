@@ -41,5 +41,5 @@ Appointments are arranged directly by WhatsApp, text message or email; there are
 ## Required imagery
 
 - `public/assets/images/muriel-aubry-profile.jpg` is the original therapist portrait.
-- `public/assets/images/contact-room-original.jpg` is the original, unmodified contact-page photograph.
+- `public/assets/images/contact-room.webp` is a color-corrected, optimized contact-page photograph.
 - Other imagery has been optimized to WebP from the original site's public assets.
