@@ -1,5 +1,5 @@
 export type Locale = 'fr' | 'en';
-export type PageKey = 'home' | 'therapist' | 'questions' | 'contact' | 'password' | 'privacy';
+export type PageKey = 'home' | 'therapist' | 'questions' | 'contact' | 'privacy';
 
 export const locales: Locale[] = ['fr', 'en'];
 
@@ -9,7 +9,6 @@ export const routes: Record<Locale, Record<PageKey, string>> = {
     therapist: '/th-rapeute/',
     questions: '/questions/',
     contact: '/nous-joindre/',
-    password: '/demande-de-mot-de-passe/',
     privacy: '/about-7/'
   },
   en: {
@@ -17,7 +16,6 @@ export const routes: Record<Locale, Record<PageKey, string>> = {
     therapist: '/en/th-rapeute/',
     questions: '/en/questions/',
     contact: '/en/nous-joindre/',
-    password: '/en/demande-de-mot-de-passe/',
     privacy: '/en/about-7/'
   }
 };
@@ -26,7 +24,8 @@ export const contact = {
   email: 'murielaubryosteo@gmail.com',
   emailHref: 'mailto:murielaubryosteo@gmail.com',
   phoneDisplay: '514 512-9040',
-  phoneHref: 'tel:+15145129040',
+  whatsAppHref: 'https://wa.me/15145129040',
+  smsHref: 'sms:+15145129040',
   addressLines: [
     '2704, Chemin Côte-Ste-Catherine',
     'Montréal, QC H3T 1B7'
@@ -58,10 +57,9 @@ export const ui = {
     footerTitle: 'Ostéopathie à Montréal',
     credentials: 'Muriel AUBRY, D.O., Ph.D (Biochimie) | Ostéopathe, membre d’Ostéopathie Québec',
     privacy: 'Politique de confidentialité',
-    passwordRequest: 'Demande de mot de passe',
     rights: 'Tous droits réservés.',
     memberAlt: 'Membre d’Ostéopathie Québec',
-    call: 'Appeler',
+    whatsApp: 'WhatsApp',
     email: 'Courriel',
     backHome: 'Retour à l’accueil'
   },
@@ -85,10 +83,9 @@ export const ui = {
     footerTitle: 'Ostéopathie à Montréal',
     credentials: 'Muriel AUBRY, D.O., Ph.D (Biochemistry) | Osteopath, member of Ostéopathie Québec',
     privacy: 'Privacy Policy',
-    passwordRequest: 'Password Request',
     rights: 'All rights reserved.',
     memberAlt: 'Member of Ostéopathie Québec',
-    call: 'Call',
+    whatsApp: 'WhatsApp',
     email: 'Email',
     backHome: 'Back to home'
   }

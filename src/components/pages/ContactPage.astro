@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactForm from '../ContactForm.astro';
 import { contactContent } from '../../data/contact';
 import { contact, type Locale } from '../../data/routes';
 
@@ -32,8 +31,15 @@ const c = contactContent[locale];
             <div><strong>{c.emailLabel}</strong><a href={contact.emailHref}>{contact.email}</a></div>
           </div>
           <div class="contact-row">
-            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h3l2 5-2 1c1 2.5 3 4.5 5.5 5.5l1-2 5 2v3c0 1-1 2-2 2C10.5 20 4 13.5 3.5 5.5c0-1 1-2 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-            <div><strong>{c.phoneLabel}</strong><a href={contact.phoneHref}>{contact.phoneDisplay}</a></div>
+            <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.1A8 8 0 1 1 20 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div>
+              <strong>{c.phoneLabel}</strong>
+              <div class="contact-inline-actions">
+                <a href={contact.whatsAppHref} target="_blank" rel="noreferrer">{c.whatsAppLabel}</a>
+                <a href={contact.smsHref}>{c.textLabel}</a>
+                <span>{contact.phoneDisplay}</span>
+              </div>
+            </div>
           </div>
           <div class="contact-row">
             <span class="icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
@@ -85,7 +91,6 @@ const c = contactContent[locale];
         <ul class="info-list" style="margin-top: 1.2rem;">
           {c.hoursLines.map((line) => <li>{line}</li>)}
         </ul>
-        <p class="muted small" style="margin-top: 1.3rem;">{c.appointmentText}</p>
       </aside>
       <div>
         <div class="section-heading">
@@ -93,7 +98,21 @@ const c = contactContent[locale];
           <h2>{locale === 'fr' ? 'Indiquez vos disponibilités' : 'Share your availability'}</h2>
           <p class="lead">{c.appointmentText}</p>
         </div>
-        <ContactForm locale={locale} />
+        <div class="contact-methods">
+          <a class="contact-method-card card-hover" href={contact.whatsAppHref} target="_blank" rel="noreferrer">
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.1A8 8 0 1 1 20 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 9.2c.8 2.5 3.2 4.9 5.7 5.7l1-1.5 2.2 1.1c-.5 1.4-1.7 2.2-3.1 1.9-3.9-.8-7-3.9-7.8-7.8-.3-1.4.5-2.6 1.9-3.1l1.1 2.2-1 1.5z" fill="currentColor"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.whatsAppLabel}</strong><span>{contact.phoneDisplay}</span></span>
+          </a>
+          <a class="contact-method-card card-hover" href={contact.smsHref}>
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.textLabel}</strong><span>{contact.phoneDisplay}</span></span>
+          </a>
+          <a class="contact-method-card card-hover" href={contact.emailHref}>
+            <span class="icon-badge" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="contact-method-copy"><strong>{c.emailActionLabel}</strong><span>{contact.email}</span></span>
+          </a>
+        </div>
+        <p class="methods-note">{c.methodsNote}</p>
       </div>
     </div>
   </section>

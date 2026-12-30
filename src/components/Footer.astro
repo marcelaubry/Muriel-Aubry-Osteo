@@ -25,7 +25,7 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
       </div>
       <p>{t.credentials}</p>
       <div class="footer-contact">
-        <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        <a href={contact.whatsAppHref} target="_blank" rel="noreferrer">WhatsApp · {contact.phoneDisplay}</a>
         <a href={contact.emailHref}>{contact.email}</a>
         <span>{contact.addressLines.join(' · ')}</span>
       </div>
@@ -35,7 +35,6 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
       <h3 class="footer-title">Navigation</h3>
       <ul class="footer-links">
         {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href={routes[locale].password}>{t.passwordRequest}</a></li>
         <li><a href={routes[locale].privacy}>{t.privacy}</a></li>
       </ul>
     </div>

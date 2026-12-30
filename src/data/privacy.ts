@@ -50,7 +50,7 @@ export const privacyContent: Record<Locale, {
         heading: '2) Finalité de la collecte',
         paragraphs: ['Muriel Aubry, Ostéopathe recueille vos renseignements personnels pour atteindre les objectifs décrits ci-dessous.'],
         bullets: [
-          'prendre les rendez-vous en ligne, par courriel ou par téléphone',
+          'prendre les rendez-vous par courriel, message texte ou WhatsApp',
           'contacter le client si nécessaire (en lien avec les services offerts et les requêtes du client)',
           'évaluer les besoins du client, informer des options et services offerts',
           'fournir les soins de façon sécuritaire en respectant les contre-indications partielles ou totales selon la santé du client, effectuer un suivi efficace entre chaque rendez-vous',
@@ -59,12 +59,12 @@ export const privacyContent: Record<Locale, {
       },
       {
         heading: '3) Moyens par lesquels vos renseignements personnels sont recueillis',
-        paragraphs: [`Muriel Aubry, Ostéopathe recueille vos renseignements personnels par le biais de son site internet, de courriels, messages textes selon le(s) moyen(s) initiés ou appropriés pour le patient, plateformes de nos fournisseurs externes (Calendrier, CRM/Comptabilité-Facturation).`]
+        paragraphs: [`Muriel Aubry, Ostéopathe recueille vos renseignements personnels par le biais de son site internet, de courriels, messages textes ou WhatsApp selon le(s) moyen(s) initiés ou appropriés pour le patient, plateformes de nos fournisseurs externes (Calendrier, CRM/Comptabilité-Facturation).`]
       },
       {
         heading: '4) Consentement',
         paragraphs: [
-          `En visitant notre site Internet ou encore en nous fournissant des renseignements personnels (par courriel, en remplissant un de nos formulaires en ligne, par téléphone/message texte, par nos réseaux sociaux), Muriel Aubry, Ostéopathe considère que vous consentez à leur utilisation et à leur communication aux fins mentionnées ci-dessus.`,
+          `En visitant notre site Internet ou encore en nous fournissant des renseignements personnels (par courriel, par message texte ou WhatsApp, par nos réseaux sociaux), Muriel Aubry, Ostéopathe considère que vous consentez à leur utilisation et à leur communication aux fins mentionnées ci-dessus.`,
           `Vous pouvez en tout temps retirer votre consentement à l’utilisation et à la communication des renseignements personnels collectés par Muriel Aubry, Ostéopathe. Vous pouvez exercer votre droit en communiquant avec nous à l’adresse suivante : murielaubryosteo@gmail.com. Le retrait de votre consentement pourrait nous empêcher de vous fournir ou de continuer à vous fournir certains de nos services.`
         ]
       },
@@ -151,7 +151,7 @@ export const privacyContent: Record<Locale, {
         heading: '2) Purpose of collection',
         paragraphs: ['Muriel Aubry, Osteopath, collects your personal information to achieve the objectives described below.'],
         bullets: [
-          'schedule appointments online, by email or by telephone',
+          'schedule appointments by email, text message or WhatsApp',
           'contact the client if necessary (in connection with the services offered and the client’s requests)',
           'assess the client’s needs and inform them of available options and services',
           'provide care safely while respecting partial or total contraindications according to the client’s health, and provide effective follow-up between appointments',
@@ -160,12 +160,12 @@ export const privacyContent: Record<Locale, {
       },
       {
         heading: '3) Means by which your personal information is collected',
-        paragraphs: [`Muriel Aubry, Osteopath, collects your personal information through her website, emails and text messages according to the means initiated or appropriate for the patient, and through platforms of our external providers (Calendar, CRM/Accounting-Billing).`]
+        paragraphs: [`Muriel Aubry, Osteopath, collects your personal information through her website, emails, text messages or WhatsApp according to the means initiated or appropriate for the patient, and through platforms of our external providers (Calendar, CRM/Accounting-Billing).`]
       },
       {
         heading: '4) Consent',
         paragraphs: [
-          `By visiting our website or by providing personal information to us (by email, by completing one of our online forms, by telephone/text message, or through our social networks), Muriel Aubry, Osteopath, considers that you consent to its use and communication for the purposes mentioned above.`,
+          `By visiting our website or by providing personal information to us (by email, by text message or WhatsApp, or through our social networks), Muriel Aubry, Osteopath, considers that you consent to its use and communication for the purposes mentioned above.`,
           `You may withdraw your consent at any time to the use and communication of personal information collected by Muriel Aubry, Osteopath. You may exercise this right by contacting us at murielaubryosteo@gmail.com. Withdrawing your consent may prevent us from providing or continuing to provide some of our services.`
         ]
       },

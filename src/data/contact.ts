@@ -20,22 +20,10 @@ export const contactContent: Record<Locale, {
   mapTitle: string;
   appointmentTitle: string;
   appointmentText: string;
-  form: {
-    name: string;
-    email: string;
-    phone: string;
-    subject: string;
-    message: string;
-    preferredDays: string;
-    preferredDaysPlaceholder: string;
-    preferences: string;
-    anyTime: string;
-    morning: string;
-    afternoon: string;
-    evening: string;
-    submit: string;
-    note: string;
-  };
+  whatsAppLabel: string;
+  textLabel: string;
+  emailActionLabel: string;
+  methodsNote: string;
   hoursTitle: string;
   hoursLines: string[];
   transitTitle: string;
@@ -57,13 +45,13 @@ export const contactContent: Record<Locale, {
 }> = {
   fr: {
     metaTitle: 'Contact | Muriel Aubry Ostéopathie',
-    metaDescription: 'Coordonnées, formulaire de rendez-vous, heures de consultation et accès en transport collectif à la clinique de Muriel Aubry à Montréal.',
+    metaDescription: 'Coordonnées, heures de consultation et accès en transport collectif à la clinique de Muriel Aubry à Montréal.',
     heroKicker: 'Contact',
     heroTitle: 'Coordonnées',
-    heroIntro: 'Les rendez-vous se prennent par téléphone, message texte ou courriel. Le formulaire ci-dessous prépare un courriel avec vos disponibilités.',
+    heroIntro: 'Les rendez-vous se prennent par WhatsApp, message texte ou courriel. Partagez simplement vos disponibilités par le moyen qui vous convient.',
     coordinatesTitle: 'Coordonnées',
     emailLabel: 'Courriel',
-    phoneLabel: 'Téléphone (cellulaire)',
+    phoneLabel: 'WhatsApp / message texte',
     addressLabel: 'Adresse',
     addressLines: [
       'Muriel Aubry, D.O., Ph. D.',
@@ -81,27 +69,14 @@ export const contactContent: Record<Locale, {
     roomAlt: 'Salle de traitement de la clinique',
     mapTitle: 'Carte de la clinique',
     appointmentTitle: 'Pour prendre un rendez-vous',
-    appointmentText: 'Les rendez-vous peuvent être pris par téléphone ou message texte au 514 512-9040, par courriel ou à l’aide du formulaire ci-dessous. Merci de nous indiquer vos disponibilités.',
-    form: {
-      name: 'Nom',
-      email: 'Courriel',
-      phone: 'Téléphone (optionnel)',
-      subject: 'Sujet',
-      message: 'Message',
-      preferredDays: 'Journée(s) préférée(s)',
-      preferredDaysPlaceholder: 'Indiquez au besoin quelle(s) journée(s) est (sont) préférable(s).',
-      preferences: 'Préférences',
-      anyTime: 'N’importe quel moment',
-      morning: 'Matin',
-      afternoon: 'Après-midi',
-      evening: 'Soirée',
-      submit: 'Préparer le courriel',
-      note: 'Le formulaire ouvre votre application courriel avec les informations préremplies. Vous pourrez vérifier le message avant de l’envoyer.'
-    },
+    appointmentText: 'Les rendez-vous peuvent être pris par WhatsApp ou message texte au 514 512-9040, ou par courriel. Merci d’indiquer vos disponibilités dans votre message.',
+    whatsAppLabel: 'WhatsApp',
+    textLabel: 'Message texte',
+    emailActionLabel: 'Courriel',
+    methodsNote: 'Aucun formulaire à remplir : écrivez directement vos disponibilités par WhatsApp, message texte ou courriel.',
     hoursTitle: 'Horaire des consultations',
     hoursLines: [
-      'Lundi à vendredi : 8 h à 20 h sur rendez-vous',
-      'Samedi ou dimanche : urgence selon disponibilité'
+      'Lundi, mardi, jeudi, vendredi : 9 h à 18 h sur rendez-vous'
     ],
     transitTitle: 'Accès en transport collectif',
     realtimeTitle: 'Horaires d’autobus en temps réel sur votre cellulaire',
@@ -122,13 +97,13 @@ export const contactContent: Record<Locale, {
   },
   en: {
     metaTitle: 'Contact | Muriel Aubry Osteopathy',
-    metaDescription: 'Contact information, appointment form, office hours and public transit directions for Muriel Aubry’s osteopathy clinic in Montreal.',
+    metaDescription: 'Contact information, office hours and public transit directions for Muriel Aubry’s osteopathy clinic in Montreal.',
     heroKicker: 'Contact',
     heroTitle: 'Contact information',
-    heroIntro: 'Appointments are made by telephone, text message or email. The form below prepares an email with your availabilities.',
+    heroIntro: 'Appointments are made by WhatsApp, text message or email. Simply share your availability in the way that suits you best.',
     coordinatesTitle: 'Contact information',
     emailLabel: 'Email',
-    phoneLabel: 'Phone (cell phone)',
+    phoneLabel: 'WhatsApp / text message',
     addressLabel: 'Address',
     addressLines: [
       'Muriel Aubry, D.O., Ph. D.',
@@ -146,27 +121,14 @@ export const contactContent: Record<Locale, {
     roomAlt: 'Clinic treatment room',
     mapTitle: 'Clinic map',
     appointmentTitle: 'To make an appointment',
-    appointmentText: 'Appointments can be made by telephone or text message at 514-512-9040, by email, or by filling out the form below. Please indicate your availabilities.',
-    form: {
-      name: 'Name',
-      email: 'Email',
-      phone: 'Phone (optional)',
-      subject: 'Subject',
-      message: 'Message',
-      preferredDays: 'Preferred day(s)',
-      preferredDaysPlaceholder: 'Indicate if needed which day(s) of the week work best.',
-      preferences: 'Preferences',
-      anyTime: 'Any time',
-      morning: 'Morning',
-      afternoon: 'Afternoon',
-      evening: 'Evening',
-      submit: 'Prepare email',
-      note: 'The form opens your email application with the information pre-filled. You can review the message before sending it.'
-    },
+    appointmentText: 'Appointments can be made by WhatsApp or text message at 514-512-9040, or by email. Please include your availability in your message.',
+    whatsAppLabel: 'WhatsApp',
+    textLabel: 'Text message',
+    emailActionLabel: 'Email',
+    methodsNote: 'No form to fill out: send your availability directly by WhatsApp, text message or email.',
     hoursTitle: 'Office hours',
     hoursLines: [
-      'Tuesday to Thursday: 8:00 a.m. to 8:00 p.m.',
-      'Saturday or Sunday: emergencies, if available'
+      'Monday, Tuesday, Thursday, Friday: 9:00 a.m. to 6:00 p.m. by appointment'
     ],
     transitTitle: 'Public transit access',
     realtimeTitle: 'Real-time bus schedules on your cell',

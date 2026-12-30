@@ -41,45 +41,18 @@ const t = ui[locale];
   </section>
 
   <section class="section-tight">
-    <div class="container split">
-      <div class="card card-padded hours-card">
-        <p class="eyebrow">{c.hoursTitle}</p>
-        <h2>{c.bookingTitle}</h2>
-        <ul class="info-list" style="margin-top: 1.2rem;">
-          {c.bookingHours.map((item) => <li>{item}</li>)}
-        </ul>
-        <div style="height: 1px; margin: 1.4rem 0; background: rgba(255,255,255,0.18);"></div>
-        <h3>{c.emergencyTitle}</h3>
-        <ul class="info-list" style="margin-top: 1rem;">
-          {c.emergencyHours.map((item) => <li>{item}</li>)}
-        </ul>
-        <div class="button-row" style="margin-top: 1.6rem;">
+    <div class="container">
+      <div class="card card-padded hours-card home-hours-card">
+        <div>
+          <p class="eyebrow">{c.hoursTitle}</p>
+          <h2>{c.bookingTitle}</h2>
+          <ul class="info-list" style="margin-top: 1.2rem;">
+            {c.bookingHours.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="button-row home-hours-action">
           <a class="button button-secondary" href={routes[locale].contact}>{t.appointment}</a>
         </div>
-      </div>
-
-      <div class="stack-lg">
-        <div class="section-heading" style="margin-bottom: 0;">
-          <p class="eyebrow">{c.docsTitle}</p>
-          <h2>{locale === 'fr' ? 'Avant votre visite' : 'Before your visit'}</h2>
-          <p class="lead">{c.docsIntro}</p>
-        </div>
-        {c.documents.map((doc) => (
-          <article class="card card-padded document-card card-hover">
-            <span class="icon-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M10 13h5M10 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <div class="stack" style="gap: 0.55rem;">
-              <h3>{doc.title}</h3>
-              <p class="muted" style="margin: 0;">{doc.description}</p>
-              {doc.locked && <span class="lock-pill">{locale === 'fr' ? 'Mot de passe requis' : 'Password required'}</span>}
-              <div class="button-row" style="margin-top: 0.3rem;">
-                <a class="button-text" href={doc.href} target="_blank" rel="noreferrer">{doc.linkText}</a>
-                {doc.locked && <a class="button-text" href={routes[locale].password}>{c.passwordHelp}</a>}
-              </div>
-            </div>
-          </article>
-        ))}
       </div>
     </div>
   </section>

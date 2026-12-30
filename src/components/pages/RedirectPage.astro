@@ -4,10 +4,12 @@ import { routes, ui } from '../../data/routes';
 
 interface Props {
   locale: Locale;
+  targetPath?: string;
+  targetLabel?: string;
 }
 
-const { locale } = Astro.props;
-const target = routes[locale].home;
+const { locale, targetPath, targetLabel } = Astro.props;
+const target = targetPath ?? routes[locale].home;
 const t = ui[locale];
 ---
 
@@ -21,6 +23,6 @@ const t = ui[locale];
     <title>{t.siteName}</title>
   </head>
   <body>
-    <p><a href={target}>{t.backHome}</a></p>
+    <p><a href={target}>{targetLabel ?? t.backHome}</a></p>
   </body>
 </html>

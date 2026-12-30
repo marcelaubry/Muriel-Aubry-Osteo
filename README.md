@@ -30,14 +30,13 @@ The site preserves the legacy French route names so existing links continue to w
 | Therapist | `/th-rapeute/` | `/en/th-rapeute/` |
 | Questions | `/questions/` | `/en/questions/` |
 | Contact | `/nous-joindre/` | `/en/nous-joindre/` |
-| Password request | `/demande-de-mot-de-passe/` | `/en/demande-de-mot-de-passe/` |
 | Privacy | `/about-7/` | `/en/about-7/` |
 
-Legacy blog URLs redirect to the localized contact page because the blog was removed.
+Legacy blog URLs redirect away because the blog was removed. Legacy password-request URLs redirect to the localized contact page because the private parking document and password flow were removed.
 
-## Forms
+## Contact methods
 
-The appointment and password-request forms are static `mailto:` forms. They open the visitor's email application with a prefilled message rather than claiming to transmit data through a backend. A production deployment should replace them with a secure form service or booking system.
+Appointments are arranged directly by WhatsApp, text message or email; there are no input forms.
 
 ## Required imagery
 

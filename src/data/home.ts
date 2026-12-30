@@ -12,12 +12,6 @@ export const homeContent: Record<Locale, {
   hoursTitle: string;
   bookingTitle: string;
   bookingHours: string[];
-  emergencyTitle: string;
-  emergencyHours: string[];
-  docsTitle: string;
-  docsIntro: string;
-  documents: { title: string; description: string; href: string; linkText: string; locked?: boolean }[];
-  passwordHelp: string;
   aboutKicker: string;
   aboutTitle: string;
   conditionsTitle: string;
@@ -44,32 +38,8 @@ export const homeContent: Record<Locale, {
     hoursTitle: 'Horaires',
     bookingTitle: 'Heures des rendez-vous',
     bookingHours: [
-      'Lundi au jeudi : 9 h à 18 h',
-      'Vendredi : 9 h à 15 h excepté durant l’été'
+      'Lundi, mardi, jeudi, vendredi : 9 h à 18 h'
     ],
-    emergencyTitle: 'Heures possibles pour les urgences selon disponibilité',
-    emergencyHours: [
-      'Avant 9 h du lundi au jeudi',
-      'À partir de 19 h du lundi au mercredi'
-    ],
-    docsTitle: 'Documents d’information téléchargeables',
-    docsIntro: 'Des documents utiles sont disponibles avant votre visite.',
-    documents: [
-      {
-        title: 'Stationnement privé',
-        description: 'Instructions pour le stationnement (PDF). Mot de passe requis.',
-        href: '/assets/documents/stationnement.pdf',
-        linkText: 'Ouvrir le PDF',
-        locked: true
-      },
-      {
-        title: 'Reprise d’activité — document hérité',
-        description: 'Guide pratique de reprise d’activité de votre ostéopathe (PDF).',
-        href: '/assets/documents/reprise-activite-covid.pdf',
-        linkText: 'Consulter le document'
-      }
-    ],
-    passwordHelp: 'Besoin du mot de passe du document de stationnement?',
     aboutKicker: 'À propos de l’ostéopathie',
     aboutTitle: 'Une lecture globale du corps',
     conditionsTitle: 'Champs d’application',
@@ -128,7 +98,7 @@ export const homeContent: Record<Locale, {
     ],
     galleryTitle: 'Mobilité, équilibre et interrelations',
     closingTitle: 'Pour une meilleure mobilité et fluidité de mouvement!',
-    closingText: 'Prenez rendez-vous par téléphone, message texte ou courriel.'
+    closingText: 'Prenez rendez-vous par WhatsApp, message texte ou courriel.'
   },
   en: {
     metaTitle: 'Osteopathy in Montreal | Muriel Aubry',
@@ -142,32 +112,8 @@ export const homeContent: Record<Locale, {
     hoursTitle: 'Office Hours',
     bookingTitle: 'Booking hours',
     bookingHours: [
-      'Monday to Thursday: 9:00 am to 6:00 pm',
-      'Friday: 9:00 am to 3:00 pm except during the summer'
+      'Monday, Tuesday, Thursday, Friday: 9:00 a.m. to 6:00 p.m.'
     ],
-    emergencyTitle: 'Emergency hours according to availability',
-    emergencyHours: [
-      'Before 9 am from Monday to Thursday',
-      'After 7 pm from Monday to Wednesday'
-    ],
-    docsTitle: 'Downloadable information documents',
-    docsIntro: 'Useful documents are available before your visit.',
-    documents: [
-      {
-        title: 'Private parking',
-        description: 'Instructions for parking (PDF). Password required.',
-        href: '/assets/documents/parking.pdf',
-        linkText: 'Open the PDF',
-        locked: true
-      },
-      {
-        title: 'Activity resumption — legacy document',
-        description: 'Practical activity-resumption guide from your osteopath (PDF, French).',
-        href: '/assets/documents/reprise-activite-covid.pdf',
-        linkText: 'View the document'
-      }
-    ],
-    passwordHelp: 'Need the password for the parking document?',
     aboutKicker: 'About osteopathy',
     aboutTitle: 'A whole-body perspective',
     conditionsTitle: 'Health conditions addressed',
@@ -226,6 +172,6 @@ export const homeContent: Record<Locale, {
     ],
     galleryTitle: 'Mobility, balance and interrelationships',
     closingTitle: 'For better mobility and fluidity of movement!',
-    closingText: 'Book an appointment by telephone, text message or email.'
+    closingText: 'Book an appointment by WhatsApp, text message or email.'
   }
 };

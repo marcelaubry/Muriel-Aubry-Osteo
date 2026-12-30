@@ -6,6 +6,7 @@ type TherapistContent = {
   heroKicker: string;
   heroTitle: string;
   heroIntro: string;
+  heroCredentials: string[];
   portraitAlt: string;
   biographyTitle: string;
   biography: string[];
@@ -27,6 +28,7 @@ export const therapistContent: Record<Locale, TherapistContent> = {
     heroKicker: 'Thérapeute',
     heroTitle: 'Muriel AUBRY, Ostéopathe, D.O., Ph.D. (biochimie)',
     heroIntro: 'Une pratique de l’ostéopathie enrichie par une carrière scientifique, une formation clinique approfondie et un accompagnement personnalisé.',
+    heroCredentials: ['Ostéopathie D.O. et D.Sc.O.', 'Massothérapie', 'Kinésithérapie', 'Orthothérapie', 'Méthode GDS'],
     portraitAlt: 'Portrait de Muriel Aubry',
     biographyTitle: 'Parcours',
     biography: [
@@ -125,6 +127,7 @@ export const therapistContent: Record<Locale, TherapistContent> = {
     heroKicker: 'Therapist',
     heroTitle: 'Muriel AUBRY, Osteopath, D.O., Ph.D (Biochemistry)',
     heroIntro: 'An osteopathy practice enriched by a scientific career, advanced clinical training and personalized care.',
+    heroCredentials: ['Osteopathy D.O. and D.Sc.O.', 'Massotherapy', 'Kinesitherapy', 'Orthotherapy', 'GDS method'],
     portraitAlt: 'Portrait of Muriel Aubry',
     biographyTitle: 'Background',
     biography: [
