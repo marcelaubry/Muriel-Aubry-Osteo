@@ -1,5 +1,5 @@
 ---
-import { contact, routes, ui, type Locale, type PageKey } from '../data/routes';
+import { asset, contact, routes, ui, type Locale, type PageKey } from '../data/routes';
 
 interface Props {
   locale: Locale;
@@ -22,7 +22,7 @@ const navItems = (['home', 'therapist', 'questions', 'contact'] as const).map((k
   <div class="container header-inner">
     <a class="brand" href={routes[locale].home} aria-label={t.siteName}>
       <span class="brand-mark" aria-hidden="true">
-        <img src="/assets/images/osteopathy-logo.webp" alt="" width="192" height="192" />
+        <img src={asset('/assets/images/osteopathy-logo.webp')} alt="" width="192" height="192" />
       </span>
       <span class="brand-text">
         <span class="brand-name">Ostéopathie à Montréal</span>

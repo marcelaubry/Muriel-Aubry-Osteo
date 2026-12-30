@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../CtaBand.astro';
 import { therapistContent } from '../../data/therapist';
-import { contact, type Locale } from '../../data/routes';
+import { asset, contact, type Locale } from '../../data/routes';
 
 interface Props {
   locale: Locale;
@@ -37,14 +37,14 @@ const additionalCourses = c.courses.slice(3);
       </div>
       <aside class="stack-lg">
         <div class="profile-card">
-          <img src="/assets/images/muriel-aubry-profile.jpg" alt={c.portraitAlt} width="205" height="273" />
+          <img src={asset('/assets/images/muriel-aubry-profile.jpg')} alt={c.portraitAlt} width="205" height="273" />
           <div class="profile-caption">
             <h3>Muriel Aubry</h3>
             <p class="muted" style="margin: 0;">D.O., Ph.D</p>
           </div>
         </div>
         <div class="media-frame wide">
-          <img src="/assets/images/science-dna.webp" alt={locale === 'fr' ? 'Visualisation scientifique de l’ADN' : 'Scientific visualization of DNA'} width="1200" height="900" loading="lazy" />
+          <img src={asset('/assets/images/science-dna.webp')} alt={locale === 'fr' ? 'Visualisation scientifique de l’ADN' : 'Scientific visualization of DNA'} width="1200" height="900" loading="lazy" />
         </div>
       </aside>
     </div>

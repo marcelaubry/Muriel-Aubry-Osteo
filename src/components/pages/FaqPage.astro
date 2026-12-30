@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../CtaBand.astro';
 import { faqContent } from '../../data/faq';
-import type { Locale } from '../../data/routes';
+import { asset, type Locale } from '../../data/routes';
 
 interface Props {
   locale: Locale;
@@ -45,9 +45,9 @@ const c = faqContent[locale];
   <section class="section section-soft">
     <div class="container split">
       <div class="media-collage">
-        <div class="media-frame tall contain"><img src="/assets/images/anatomy-spine.webp" alt={locale === 'fr' ? 'Illustration de la colonne vertébrale' : 'Illustration of the spine'} width="800" height="1203" loading="lazy" /></div>
-        <div class="media-frame contain"><img src="/assets/images/anatomy-points.webp" alt={locale === 'fr' ? 'Illustration des points articulaires' : 'Illustration of joint points'} width="800" height="1203" loading="lazy" /></div>
-        <div class="media-frame contain"><img src="/assets/images/anatomy-digestive.webp" alt={locale === 'fr' ? 'Illustration du système digestif' : 'Illustration of the digestive system'} width="800" height="1067" loading="lazy" /></div>
+        <div class="media-frame tall contain"><img src={asset('/assets/images/anatomy-spine.webp')} alt={locale === 'fr' ? 'Illustration de la colonne vertébrale' : 'Illustration of the spine'} width="800" height="1203" loading="lazy" /></div>
+        <div class="media-frame contain"><img src={asset('/assets/images/anatomy-points.webp')} alt={locale === 'fr' ? 'Illustration des points articulaires' : 'Illustration of joint points'} width="800" height="1203" loading="lazy" /></div>
+        <div class="media-frame contain"><img src={asset('/assets/images/anatomy-digestive.webp')} alt={locale === 'fr' ? 'Illustration du système digestif' : 'Illustration of the digestive system'} width="800" height="1067" loading="lazy" /></div>
       </div>
       <div class="stack-lg">
         <article class="card card-padded">
@@ -68,7 +68,7 @@ const c = faqContent[locale];
   <section class="section">
     <div class="container split split-reverse">
       <div class="media-frame wide">
-        <img src="/assets/images/anatomy-lineup.webp" alt={locale === 'fr' ? 'Illustrations anatomiques du corps humain' : 'Anatomical illustrations of the human body'} width="1400" height="533" loading="lazy" />
+        <img src={asset('/assets/images/anatomy-lineup.webp')} alt={locale === 'fr' ? 'Illustrations anatomiques du corps humain' : 'Anatomical illustrations of the human body'} width="1400" height="533" loading="lazy" />
       </div>
       <div class="stack-lg">
         <div class="section-heading" style="margin-bottom: 0;">

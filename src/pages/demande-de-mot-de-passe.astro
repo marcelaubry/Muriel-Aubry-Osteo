@@ -1,5 +1,6 @@
 ---
 import RedirectPage from '../components/pages/RedirectPage.astro';
+import { routes } from '../data/routes';
 ---
 
-<RedirectPage locale="fr" targetPath="/nous-joindre/" targetLabel="Aller aux coordonnées" />
+<RedirectPage locale="fr" targetPath={routes.fr.contact} targetLabel="Aller aux coordonnées" />

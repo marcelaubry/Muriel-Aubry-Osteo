@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.murielaubryosteo.info',
+  site: process.env.SITE_URL ?? 'https://www.murielaubryosteo.info',
+  base: process.env.SITE_BASE ?? '/',
   output: 'static',
   trailingSlash: 'always'
 });

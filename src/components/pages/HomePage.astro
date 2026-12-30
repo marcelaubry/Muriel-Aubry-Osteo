@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../CtaBand.astro';
 import { homeContent } from '../../data/home';
-import { routes, ui, type Locale } from '../../data/routes';
+import { asset, routes, ui, type Locale } from '../../data/routes';
 
 interface Props {
   locale: Locale;
@@ -31,10 +31,10 @@ const t = ui[locale];
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-orb"></div>
         <div class="hero-card hero-card-main">
-          <img src="/assets/images/hero-runner.webp" alt="" width="1400" height="933" />
+          <img src={asset('/assets/images/hero-runner.webp')} alt="" width="1400" height="933" />
         </div>
         <div class="hero-card hero-card-small">
-          <img src="/assets/images/anatomy-running.webp" alt="" width="900" height="900" />
+          <img src={asset('/assets/images/anatomy-running.webp')} alt="" width="900" height="900" />
         </div>
       </div>
     </div>
@@ -84,9 +84,9 @@ const t = ui[locale];
           {c.paragraphs.map((paragraph) => <p class="lead" style="font-size: 1.04rem;">{paragraph}</p>)}
         </div>
         <div class="media-collage">
-          <div class="media-frame tall contain"><img src="/assets/images/anatomy-skeleton.webp" alt={locale === 'fr' ? "Anatomie — système viscéral" : "Anatomy — visceral system"} width="800" height="1067" loading="lazy" /></div>
-          <div class="media-frame contain"><img src="/assets/images/anatomy-vitruvian.webp" alt={locale === 'fr' ? "Illustration anatomique de la circulation" : "Anatomical illustration of circulation"} width="800" height="800" loading="lazy" /></div>
-          <div class="media-frame contain"><img src="/assets/images/anatomy-neck.webp" alt={locale === 'fr' ? "Illustration anatomique du cou" : "Anatomical illustration of the neck"} width="800" height="1067" loading="lazy" /></div>
+          <div class="media-frame tall contain"><img src={asset('/assets/images/anatomy-skeleton.webp')} alt={locale === 'fr' ? "Anatomie — système viscéral" : "Anatomy — visceral system"} width="800" height="1067" loading="lazy" /></div>
+          <div class="media-frame contain"><img src={asset('/assets/images/anatomy-vitruvian.webp')} alt={locale === 'fr' ? "Illustration anatomique de la circulation" : "Anatomical illustration of circulation"} width="800" height="800" loading="lazy" /></div>
+          <div class="media-frame contain"><img src={asset('/assets/images/anatomy-neck.webp')} alt={locale === 'fr' ? "Illustration anatomique du cou" : "Anatomical illustration of the neck"} width="800" height="1067" loading="lazy" /></div>
         </div>
       </div>
     </div>
@@ -95,7 +95,7 @@ const t = ui[locale];
   <section class="section">
     <div class="container split split-reverse">
       <div class="media-frame wide">
-        <img src="/assets/images/anatomy-lineup.webp" alt={locale === 'fr' ? "Illustrations anatomiques des systèmes du corps" : "Anatomical illustrations of the body systems"} width="1400" height="533" loading="lazy" />
+        <img src={asset('/assets/images/anatomy-lineup.webp')} alt={locale === 'fr' ? "Illustrations anatomiques des systèmes du corps" : "Anatomical illustrations of the body systems"} width="1400" height="533" loading="lazy" />
       </div>
       <div class="stack-lg">
         <div class="section-heading" style="margin-bottom: 0;">

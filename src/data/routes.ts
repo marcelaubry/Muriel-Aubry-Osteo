@@ -3,20 +3,23 @@ export type PageKey = 'home' | 'therapist' | 'questions' | 'contact' | 'privacy'
 
 export const locales: Locale[] = ['fr', 'en'];
 
+export const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+export const asset = withBase;
+
 export const routes: Record<Locale, Record<PageKey, string>> = {
   fr: {
-    home: '/',
-    therapist: '/th-rapeute/',
-    questions: '/questions/',
-    contact: '/nous-joindre/',
-    privacy: '/about-7/'
+    home: withBase('/'),
+    therapist: withBase('/th-rapeute/'),
+    questions: withBase('/questions/'),
+    contact: withBase('/nous-joindre/'),
+    privacy: withBase('/about-7/')
   },
   en: {
-    home: '/en/',
-    therapist: '/en/th-rapeute/',
-    questions: '/en/questions/',
-    contact: '/en/nous-joindre/',
-    privacy: '/en/about-7/'
+    home: withBase('/en/'),
+    therapist: withBase('/en/th-rapeute/'),
+    questions: withBase('/en/questions/'),
+    contact: withBase('/en/nous-joindre/'),
+    privacy: withBase('/en/about-7/')
   }
 };
 
