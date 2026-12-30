@@ -31,7 +31,7 @@ export const contact = {
   smsHref: 'sms:+15145129040',
   addressLines: [
     '2704, Chemin Côte-Ste-Catherine',
-    'Montréal, QC H3T 1B7'
+    'Montréal, QC H3T\u00A01B7'
   ],
   linkedin: 'https://ca.linkedin.com/in/murielaubry',
   researchGate: 'https://www.researchgate.net/profile/Muriel_Aubry/research',
